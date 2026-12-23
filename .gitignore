@@ -1,0 +1,6 @@
+.env
+.env.*
+*.local
+copia-kit-*.json
+Thumbs.db
+.DS_Store

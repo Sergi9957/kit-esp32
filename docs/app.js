@@ -2,24 +2,20 @@
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const esc=t=>String(t).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const mem={get(k,d){try{const v=localStorage.getItem('kit-'+k);return v===null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem('kit-'+k,JSON.stringify(v))}catch(e){}}};
-const hechos=mem.get('hechos',{});
+let hechos=mem.get('hechos',{});
 const CORREO=['yeskiatomic','gmail.com'].join('@');
 
-/* ---------- descargas y copiar ---------- */
-let dl=null;if(window.claude&&claude.use)claude.use('downloads').then(d=>{dl=d}).catch(()=>{});
-async function guardar(nombre,datos,aviso){
+function guardar(nombre,datos,aviso){
   try{
-    if(window.claude&&claude.use){if(!dl)throw 0;await dl.save({filename:nombre,data:datos})}
-    else{const a=document.createElement('a');a.href=URL.createObjectURL(datos instanceof Blob?datos:new Blob([datos]));a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000)}
+    const a=document.createElement('a');a.href=URL.createObjectURL(datos instanceof Blob?datos:new Blob([datos]));a.download=nombre;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
     if(aviso)aviso.textContent=nombre+' listo.';
-  }catch(e){if(aviso)aviso.textContent='Aquí no se puede descargar. Abre la página en un navegador, o usa Copiar.'}
+  }catch(e){if(aviso)aviso.textContent='No se ha podido descargar. Usa Copiar.'}
 }
 async function copiar(txt,btn){const t=btn.textContent;try{await navigator.clipboard.writeText(txt);btn.textContent='Copiado'}catch(e){btn.textContent='Selecciónalo y copia'}setTimeout(()=>btn.textContent=t,1800)}
 function color(src){return esc(src).replace(/(&#34;(?:(?!&#34;|\n).)*&#34;)|(\/\/.*|(?:^|\n)# .*)|\b(void|int|float|bool|const|char|if|else|for|while|return|struct|enum|true|false|String|def|import|from|try|except|unsigned|long)\b|(#include|#define)|(?<![&#\w])(\d[\w.]*)/g,(m,s,c,k,d,n)=>s?'<span class=s>'+s+'</span>':c?'<span class=c>'+c+'</span>':k||d?'<span class=k>'+m+'</span>':'<span class=n>'+m+'</span>')}
-function bloque(nombre,clave,una){return `<div class="cod${una?' una':''}" data-c="${esc(clave)}" data-n="${esc(nombre)}"><div><span>${esc(nombre)}</span><button data-a="copiar">Copiar</button>${una||window.claude?'':'<button data-a="bajar">Descargar</button>'}</div><pre tabindex="0"><code style="all:unset">${una?esc(clave):color(CODIGO[clave])}</code></pre></div>`}
+function bloque(nombre,clave,una){return `<div class="cod${una?' una':''}" data-c="${esc(clave)}" data-n="${esc(nombre)}"><div><span>${esc(nombre)}</span><button data-a="copiar">Copiar</button>${una?'':'<button data-a="bajar">Descargar</button>'}</div><pre tabindex="0"><code class="limpio">${una?esc(clave):color(CODIGO[clave])}</code></pre></div>`}
 document.addEventListener('click',e=>{const b=e.target.closest('.cod button');if(!b)return;const c=b.closest('.cod'),txt=c.classList.contains('una')?c.dataset.c:CODIGO[c.dataset.c];b.dataset.a==='copiar'?copiar(txt,b):guardar(c.dataset.n,txt)});
 
-/* ---------- pantallas: repite las órdenes de dibujo capturadas del programa ---------- */
 const c565=v=>{v=+v;return `rgb(${(v>>11)*255/31|0},${(v>>5&63)*255/63|0},${(v&31)*255/31|0})`};
 const LETRA={1:[9,500],2:[15.5,400],4:[25,500],7:[62,500],8:[100,500]};
 function pinta(cv,ops){
@@ -38,7 +34,6 @@ function pinta(cv,ops){
 }
 function pintaTodas(){$$('canvas[data-p]').forEach(c=>pinta(c,PANTALLAS[c.dataset.p]))}
 
-/* ---------- mascota de la portada ---------- */
 const hero=$('#heroc'),hg=hero.getContext('2d'),quieto=matchMedia('(prefers-reduced-motion:reduce)').matches;
 let mx=0,my=0,dx=0,dy=0,ult=-1e9,mimos=0,parp=2600,feliz=0,prox=0;
 function cara(t){
@@ -55,7 +50,6 @@ $('#dev').addEventListener('pointermove',e=>{const r=hero.getBoundingClientRect(
 $('#dev').addEventListener('pointerdown',()=>{feliz=performance.now()+2000;if(quieto)cara(performance.now())});
 function bucle(t){if(vista==='inicio'&&!document.hidden)cara(t);requestAnimationFrame(bucle)}
 
-/* ---------- instalar ---------- */
 let os=mem.get('os',/Mac/.test(navigator.platform)?'mac':/Linux/.test(navigator.platform)&&!/Android/.test(navigator.userAgent)?'lin':'win');
 function instalar(){
   $$('#os button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.os===os));
@@ -70,10 +64,10 @@ function progreso(){
   $('#resumen').textContent=h||ph?`Llevas ${h} de ${n} pasos de instalación y ${ph} de ${PROYECTOS.length} proyectos terminados.`:'';
 }
 $('#os').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;os=b.dataset.os;mem.set('os',os);instalar()});
-document.addEventListener('change',e=>{if(!e.target.matches('.ck'))return;if(e.target.checked)hechos[e.target.id]=1;else delete hechos[e.target.id];mem.set('hechos',hechos);e.target.closest('li').classList.toggle('hecho',e.target.checked);progreso()});
+document.addEventListener('change',e=>{if(!e.target.matches('.ck'))return;if(e.target.checked)hechos[e.target.id]=1;else delete hechos[e.target.id];mem.set('hechos',hechos);e.target.closest('li').classList.toggle('hecho',e.target.checked);progreso();dispatchEvent(new CustomEvent('paso',{detail:{id:e.target.id,hecho:e.target.checked}}))});
 $('#faq').innerHTML=PROBLEMAS.map(p=>`<details><summary>${p[0]}</summary><p>${p[1]}</p></details>`).join('');
 
-/* ---------- proyectos ---------- */
+Object.assign(CODIGO,SIMULADOR.archivos);
 const NIV=['','Fácil','Medio','Difícil','Reto largo'];
 const niv=p=>`<span class="niv" aria-hidden="true">${[1,2,3,4].map(i=>`<i class="${i<=p.nivel?'y':''}"></i>`).join('')}</span>`;
 const clave=p=>p.n.slice(3);
@@ -90,7 +84,6 @@ function proyecto(id){
 }
 document.addEventListener('click',e=>{const a=e.target.closest('[data-pieza]');if(!a)return;elige(a.dataset.pieza);$('#f-pro').value=a.dataset.pro;correo()});
 
-/* ---------- taller 3D ---------- */
 const COLORES=[['Naranja','#ff6b1f'],['Negro','#2b2b2e'],['Blanco','#f3f1ec'],['Gris','#8d9196'],['Rojo','#d7263d'],['Azul','#2563d8'],['Verde','#2f9e52'],['Amarillo','#f6c51d']];
 let pieza='atril',col=0,placa=true,V=null,carga=null;
 const guion=s=>new Promise((ok,no)=>{const e=document.createElement('script');e.src=s;e.onload=ok;e.onerror=no;document.body.append(e)});
@@ -117,7 +110,7 @@ async function visor(){
       const b=PIEZAS[us[0]].board;if(placa&&b)b.forEach((x,i)=>I.add(new THREE.Mesh(geo(x),i===2?new THREE.MeshBasicMaterial({color:0x0b3f3b}):mat(i?'#050505':'#1a4031',.3))));
       const bx=new THREE.Box3().setFromObject(I),c=bx.getCenter(new THREE.Vector3());V.r=bx.getSize(new THREE.Vector3()).length()/2;I.position.copy(c).multiplyScalar(-1);
       const H=new THREE.Group();H.add(I);if(pieza==='atril'||pieza==='sensor')H.rotation.x=-Math.PI/2;G.add(H);dib()},dib};
-    const ro3=new ResizeObserver(dib);ro3.observe(cv);V.girar=(a,b)=>{ry=a;rx=b;dib()};window.__v=V;V.poner();$('#c3t').textContent='Arrastra para girar';
+    const ro3=new ResizeObserver(dib);ro3.observe(cv);V.girar=(a,b)=>{ry=a;rx=b;dib()};V.poner();$('#c3t').textContent='Arrastra para girar';
   }catch(e){console.error(e);$('#c3t').textContent='Este navegador no puede mostrar el 3D. El pedido funciona igual.'}})();return carga;
 }
 function ficha(){
@@ -131,14 +124,13 @@ function stl(n,i){const {v,t}=malla(PIEZAS[n].print[i]),k=t.length/3,B=new Array
 function botonesSTL(){if(!window.PIEZAS)return;$('#stl').innerHTML=PIEZAS_INFO[pieza].usa.flatMap(u=>PIEZAS[u].files.map((f,i)=>`<button class="b" data-u="${u}" data-i="${i}" data-f="${f}">${f.replace('_',' ')}.stl</button>`)).join('')}
 $('#stl').addEventListener('click',e=>{const b=e.target.closest('button');if(b)guardar(b.dataset.f+'.stl',stl(b.dataset.u,+b.dataset.i),$('#dlm'))});
 $('#pz').innerHTML=Object.entries(PIEZAS_INFO).map(([k,p])=>`<button data-k="${k}">${p.t}</button>`).join('');
-$('#col').innerHTML=COLORES.map((c,i)=>`<button data-i="${i}" style="background:${c[1]}" aria-label="${c[0]}"></button>`).join('');
+$('#col').innerHTML=COLORES.map((c,i)=>`<button data-i="${i}" aria-label="${c[0]}"></button>`).join('');$$('#col button').forEach((b,i)=>b.style.background=COLORES[i][1]);
 function elige(k){if(!PIEZAS_INFO[k])return;pieza=k;$$('#pz button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));$('#vis').hidden=k==='idea';$('#conplaca').hidden=k==='idea'||k==='sensor';$('#dlm').textContent='';ficha();botonesSTL();correo();if(V)V.poner()}
 $('#pz').addEventListener('click',e=>{const b=e.target.closest('button');if(b)elige(b.dataset.k)});
 function pinCol(){$$('#col button').forEach((b,i)=>b.setAttribute('aria-pressed',i===col));$('#colt').textContent=COLORES[col][0]+'. Si no me queda, te aviso.';correo();if(V)V.poner()}
 $('#col').addEventListener('click',e=>{const b=e.target.closest('button');if(b){col=+b.dataset.i;pinCol()}});
 $('#conplaca').addEventListener('click',e=>{placa=!placa;e.target.textContent=placa?'Ocultar la placa':'Ver con la placa';e.target.setAttribute('aria-pressed',placa);if(V)V.poner()});
 
-/* ---------- pedido ---------- */
 $('#f-pro').innerHTML='<option value="">Ninguno en concreto</option>'+PROYECTOS.map(p=>`<option value="${p.id}">${p.t}</option>`).join('');
 let asunto='',cuerpo='';
 function correo(){
@@ -157,12 +149,11 @@ for(const i of['#m-gm','#m-ml'])$(i).addEventListener('click',()=>$('#m-st').tex
 {const d=mem.get('ped',null);if(d){$('#f-nom').value=d.nom||'';$('#f-pro').value=d.pro||'';$('#f-can').value=d.can||1;$('#f-not').value=d.not||'';if(COLORES[d.col])col=d.col;if(PIEZAS_INFO[d.pieza])pieza=d.pieza}}
 elige(pieza);pinCol();
 
-/* ---------- componentes ---------- */
 {
   const F={chip:'#0b0a0a',ant:'none',metal:'#c4c4c8',btn:'#c4c4c8',flex:'#e88a2a',con:'#f3ead2',led:'#fffdf5'};
   let s='<rect width="86" height="50" rx="3.5" fill="#17130f"/>';
   s+=[[2.2,2.2],[80.2,2.2],[2.2,44.2]].map(h=>`<circle cx="${h[0]+1.8}" cy="${h[1]+1.8}" r="2.2" class="ag" stroke="#d9b36a" stroke-width="1"/>`).join('');
-  let q=7;const r=()=>(q=q*16807%2147483647)/2147483647;                       // componentes pequeños decorativos
+  let q=7;const r=()=>(q=q*16807%2147483647)/2147483647;
   for(let i=0;i<70;i++){const x=10+r()*68,y=6+r()*36;if(HW.every(h=>x+2.2<h.x-.5||x>h.x+h.w+.5||y+1.2<h.y-.5||y>h.y+h.h+.5))s+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="1.8" height=".95" fill="#6d5a48"/><rect x="${(x+.45).toFixed(1)}" y="${y.toFixed(1)}" width=".9" height=".95" fill="#221c18"/>`}
   for(const h of HW){const cx=h.x+h.w/2,cy=h.y+h.h/2;let d='';
     if(h.k==='hole')d=`<circle cx="${cx}" cy="${cy}" r="2.2" class="ag" stroke="#d9b36a" stroke-width="1"/>`;
@@ -182,14 +173,26 @@ elige(pieza);pinCol();
   $('#addt').innerHTML=ANADIDOS.map(a=>`<tr><td><b>${a[0]}</b></td><td>${a[1]}</td><td>${a[2]}</td><td>${a[3]}</td><td><span class="tg ${a[4]}">${{'sí':'Sí',ojo:'Con cuidado',no:'Mejor no'}[a[4]]}</span></td></tr>`).join('');
 }
 
-/* ---------- navegación ---------- */
 var vista='';
 function ir(){
-  let h=location.hash.slice(1)||'inicio',v=h;if(h.startsWith('p-'))v=proyecto(h.slice(2))?'proyecto':'proyectos';if(!$('#v-'+v))v='inicio';
+  let h=location.hash.slice(1)||'inicio',v=h;if(h.startsWith('p-'))v=proyecto(h.slice(2))?'proyecto':'proyectos';if(!document.getElementById('v-'+v))v='inicio';
   const cambia=vista!==h;vista=v==='inicio'?'inicio':h;$$('main>section').forEach(s=>s.hidden=s.id!=='v-'+v);
   $$('#nav a').forEach(a=>{const o=a.hash==='#'+v||(v==='proyecto'&&a.hash==='#proyectos');o?(a.setAttribute('aria-current','page'),a.parentNode.scrollLeft=a.offsetLeft-120):a.removeAttribute('aria-current')});
   if(cambia)scrollTo(0,0);if(v==='taller')visor();if(v==='proyectos')pintaTodas();progreso();
 }
+window.Progreso={
+  get hechos(){return hechos},
+  poner(h){hechos={...h};mem.set('hechos',hechos);instalar();$$('#pd .ck').forEach(c=>{c.checked=!!hechos[c.id];c.closest('li').classList.toggle('hecho',c.checked)})},
+  resumen(h){return{pasos:{hechos:PASOS_INSTALAR.filter(p=>h['i-'+p.id]).length,total:PASOS_INSTALAR.length},proyectos:PROYECTOS.map(p=>({titulo:p.t,hechos:p.pasos.filter((_,i)=>h[`p-${p.id}-${i}`]).length,total:p.pasos.length}))}},
+  guardarArchivo:guardar
+};
+$('#sim-pasos').innerHTML=[
+  ['Conecta las piezas','En Wokwi, abre la pestaña <b>diagram.json</b>, borra lo que trae y pega esto.','diagram.json'],
+  ['Añade las librerías','Pulsa la flecha que hay junto a <b>Library Manager</b>, elige <b>New file…</b>, llámalo <code>libraries.txt</code> y pega esto.','libraries.txt'],
+  ['Pega el programa','En la pestaña <b>sketch.ino</b>, borra lo que trae, pega esto y pulsa el botón verde. La primera vez tarda cerca de medio minuto en compilar.','sketch.ino'],
+  ['Dibuja','Toca un color y arrastra por la pantalla. El LED cambia al mismo color. «Borra» limpia la hoja.']
+].map((p,i)=>`<li><span class="num" aria-hidden="true">${i+1}</span><div><h3>${p[0]}</h3><p>${p[1]}</p>${p[2]?`<details class="plg"><summary>Ver ${p[2]}</summary>${bloque(p[2],p[2])}</details>`:''}</div></li>`).join('');
+$('#sim-abrir').addEventListener('click',e=>{const f=document.createElement('iframe');f.src=SIMULADOR.url;f.title='Simulador Wokwi';f.referrerPolicy='no-referrer';f.allow='clipboard-read; clipboard-write; fullscreen';$('#sim-marco').replaceChildren(f);e.target.hidden=true;f.scrollIntoView({block:'start'})});
 instalar();addEventListener('hashchange',ir);ir();cara(0);if(!quieto)requestAnimationFrame(bucle);
 if(document.fonts)document.fonts.ready.then(pintaTodas);
 }

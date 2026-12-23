@@ -1,4 +1,3 @@
-/* Laboratorio de filtros: mismas cuentas que transformar() en 07_loro.ino */
 window.DSP=(()=>{const FS=16000;
   const pb=c=>{const a=1-Math.exp(-2*Math.PI*c/FS);let y=0;return x=>y+=a*(x-y)};
   function voz(s,v,filtros=true){
@@ -30,7 +29,7 @@ window.LAB=(caja,mem)=>{
   let e=Object.assign({f:'voz',k:'ardilla',on:true,v:{...VOCES.ardilla[1]}},mem.get('lab',null)),src,out,ac,nodo;
   caja.innerHTML=`<div class="ch" id="lab-v" role="group" aria-label="Voz">${Object.entries(VOCES).map(([k,v])=>`<button data-k="${k}">${v[0]}</button>`).join('')}</div>
   <p id="lab-d"></p><div class="lg"><div><canvas id="lab-e" role="img" aria-label="Frecuencias antes y después"></canvas><p class="mut"><b class="q g"></b>antes <b class="q o"></b>después <b class="q c"></b>lo que deja pasar el filtro</p><canvas id="lab-o" role="img" aria-label="Forma de la onda antes y después"></canvas><p class="mut">La misma onda vista muy de cerca: 12 milésimas de segundo.</p></div>
-  <div class="ped"><label for="lab-f" style="margin-top:0">Sonido de prueba</label><select id="lab-f"><option value="voz">Voz sintética</option><option value="ruido">Ruido: todas las frecuencias</option><option value="pitido">Pitido de 6000 Hz</option></select>
+  <div class="ped"><label for="lab-f">Sonido de prueba</label><select id="lab-f"><option value="voz">Voz sintética</option><option value="ruido">Ruido: todas las frecuencias</option><option value="pitido">Pitido de 6000 Hz</option></select>
   ${R.map(r=>`<label for="lab-${r[0]}">${r[1]}: <output id="lab-${r[0]}-t"></output></label><input type="range" id="lab-${r[0]}" min="${r[2]}" max="${r[3]}" step="${r[4]}">`).join('')}
   <label class="tk"><input type="checkbox" id="lab-on"> Filtros encendidos</label><div class="row"><button class="b" id="lab-1">Oír antes</button><button class="b p" id="lab-2">Oír después</button></div><p id="lab-s" class="mut" role="status"></p></div></div>
   <p>Tu voz, lista para pegar en la lista <code>voces</code> del código:</p><p><code id="lab-c"></code></p>`;

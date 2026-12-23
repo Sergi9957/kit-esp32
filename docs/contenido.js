@@ -220,7 +220,6 @@ window.PROBLEMAS=[
 ['Quiero volver a la demostración de fábrica','Freenove tiene una web que la reinstala desde Chrome o Edge: <a href="https://freenove.com/flasher">freenove.com/flasher</a>. Elige tu modelo exacto, FNK0104B.']
 ];
 
-// Coordenadas en mm, vista trasera, a partir del plano oficial
 window.HW=[
 {id:'esp',x:61,y:22.2,w:7.6,h:7.6,t:'ESP32-S3',k:'chip',c:'El cerebro',d:'Dos núcleos a 240 MHz, WiFi de 2,4 GHz y Bluetooth LE. Lleva dentro 8 MB de memoria PSRAM. Aquí corre tu programa.',p:[]},
 {id:'flash',x:54.5,y:21.5,w:5,h:7,t:'Memoria flash',k:'chip',c:'16 MB',d:'Donde se queda guardado tu programa al apagar.',p:[]},

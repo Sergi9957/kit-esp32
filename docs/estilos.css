@@ -63,7 +63,7 @@ nav a:hover { color: #f1ece4 }
 nav a[aria-current] { color: #f1ece4; box-shadow: inset 0 -2px 0 var(--or) }
 nav a:focus-visible { outline-offset: -4px }
 
-/* Portada: el único bloque naranja de la web */
+/* Portada */
 .hero { background: var(--or); color: var(--on) }
 .hero .g { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 56px; align-items: center; padding-block: clamp(32px, 6vw, 80px) }
 .hero h1 { font-size: clamp(44px, 6vw, 72px); line-height: 1.02; letter-spacing: -.03em }
@@ -153,7 +153,7 @@ h2 + .st, .ojo + .st { margin-top: 28px }
 .faq summary:hover { color: var(--link) }
 .faq details p { margin: 0 0 16px; color: var(--mut) }
 
-/* Proyectos: las pantallas llevan el color, el resto calla */
+/* Proyectos */
 .gr { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 40px 24px }
 .gr a { display: block; color: inherit; text-decoration: none }
 .pan { display: block; padding: 12px; border-radius: 16px; background: #0c0b0a; box-shadow: inset 0 0 0 1px #f1ece426; transition: box-shadow var(--t) }
@@ -250,9 +250,90 @@ th { border-color: var(--line2); color: var(--mut); font-weight: 400 }
 .tg.ojo::before { background: var(--or) }
 .tg.no::before { background: var(--mal) }
 
+/* Cuenta */
+#aviso { margin: 0; max-width: none; padding-block: 12px; background: var(--raise); font-size: 14px; line-height: 20px }
+.limpio { all: unset }
+.estrecha { max-width: 520px }
+.ped .campo:first-of-type label, .ped > label:first-child { margin-top: 0 }
+#cuenta { display: grid; gap: 24px; max-width: 560px; margin: 0; padding-inline: 0; margin-inline: max(20px, calc((100vw - 1160px) / 2)) }
+.tarjeta { padding: 24px; border: 1px solid var(--line); border-radius: 16px; background: var(--card) }
+.tarjeta h2 { font-size: 24px }
+.tarjeta > .row, .tarjeta form .row { margin-top: 20px }
+.tarjeta .tarjeta { padding: 0; border: 0 }
+.campo { margin-top: 16px }
+.campo label { margin: 0 0 4px }
+.ayuda { margin: 4px 0 0; font-size: 14px; line-height: 20px }
+.estado { margin: 12px 0 0; color: var(--link) }
+.estado:empty { display: none }
+.trampa { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
+.enlace { padding: 4px 0; border: 0; background: none; color: var(--link); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px }
+.qr { display: block; margin: 16px 0; padding: 12px; border-radius: 12px; background: #fff }
+.globo { display: inline-block; min-width: 20px; margin-left: 8px; padding: 0 6px; border-radius: 10px; background: var(--or); color: var(--on); font-size: 12px; line-height: 20px; font-weight: 500; text-align: center; font-variant-numeric: tabular-nums }
+#m-chat .globo { margin-block: -2px }
+#m-cuenta { margin-left: auto }
+nav a#m-cuenta { max-width: 180px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+
+/* Mensajes */
+#v-chat .w { max-width: none; padding-inline: 0 }
+.sala { display: grid; grid-template-columns: 240px minmax(0, 1fr) 280px; height: calc(100dvh - 49px) }
+.lado { display: block; margin: 0; padding: 16px 12px; border-right: 1px solid var(--line); background: var(--soft); overflow-y: auto }
+.lado h2 { margin: 0 0 8px; padding: 0 8px; color: var(--mut); font-size: 13px; line-height: 20px; font-weight: 400; letter-spacing: 0 }
+.lado div:not(:empty) + div h2 { margin-top: 24px }
+.lado button { display: flex; align-items: center; gap: 8px; width: 100%; min-height: 40px; margin-bottom: 4px; padding: 4px 8px; border: 0; border-radius: 8px; background: none; text-align: left; transition: background-color var(--t) }
+.lado button:hover:not(:disabled) { background: var(--raise) }
+.lado button[aria-pressed=true] { background: var(--raise); font-weight: 500 }
+.lado button:disabled { opacity: .5; cursor: default }
+.nom { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap }
+.alm { width: 24px; color: var(--mut); font-family: var(--mono); text-align: center }
+.cara { display: grid; place-items: center; flex: none; width: 24px; height: 24px; border: 2px solid var(--oro); border-radius: 50%; font-size: 12px; line-height: 1; font-weight: 500 }
+.hilo { display: flex; flex-direction: column; min-height: 0 }
+.cabh { position: static; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 57px; padding: 6px 20px; border-bottom: 1px solid var(--line); background: none; color: inherit }
+.cabh h1 { font-size: 18px; line-height: 24px; letter-spacing: 0 }
+#ch-lista { flex: 1; min-height: 0; padding: 16px 20px; overflow-y: auto; overscroll-behavior: contain }
+.vacio { margin: 40px auto; text-align: center }
+.dia { max-width: none; margin: 20px 0 12px; color: var(--mut); font-size: 13px; line-height: 20px; text-align: center }
+.dia::first-letter { text-transform: uppercase }
+.msj { position: relative; display: grid; grid-template-columns: 36px minmax(0, 1fr) auto; gap: 12px; margin-top: 16px }
+.msj.seg { grid-template-columns: minmax(0, 1fr) auto; margin-top: 4px; padding-left: 48px }
+.msj .cara { width: 36px; height: 36px; font-size: 15px }
+.msj p { margin: 0 }
+.quien { display: flex; align-items: baseline; gap: 8px; line-height: 20px }
+.quien time { color: var(--mut); font: 12px/16px var(--mono) }
+.txt { max-width: 72ch; white-space: pre-wrap; overflow-wrap: anywhere }
+.quitar { align-self: start; padding: 0; color: var(--mut); font-size: 13px; line-height: 20px; opacity: 0 }
+.msj:hover .quitar, .quitar:focus-visible, .quitar[data-ok] { opacity: 1 }
+#ch-estado { margin: 0; padding: 8px 20px }
+#ch-form { display: flex; gap: 8px; padding: 12px 20px 16px }
+#ch-form textarea { flex: 1; min-height: 44px; max-height: 160px; padding: 9px 12px; border: 1px solid var(--line2); border-radius: 10px; background: var(--card); font-size: 16px; line-height: 24px; resize: none; field-sizing: content }
+#ch-avance { padding: 16px; border-left: 1px solid var(--line); overflow-y: auto }
+#ch-avance summary { min-height: 24px; cursor: pointer; font-weight: 500 }
+#ch-avance ul { list-style: none; margin: 16px 0 0; padding: 0 }
+#ch-avance li { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 4px 8px; margin-bottom: 12px; font-size: 14px; line-height: 20px }
+progress { grid-column: 1 / -1; appearance: none; width: 100%; height: 4px; border: 0; border-radius: 2px; background: var(--raise); overflow: hidden }
+progress::-webkit-progress-bar { background: var(--raise) }
+progress::-webkit-progress-value { background: var(--oro) }
+progress::-moz-progress-bar { background: var(--oro) }
+.fin progress::-webkit-progress-value { background: var(--or) }
+.fin progress::-moz-progress-bar { background: var(--or) }
+body:has(#v-chat:not([hidden])) footer { display: none }
+
+/* Simulador */
+.num { display: grid; place-items: center; width: 28px; height: 28px; margin-top: -2px; border: 2px solid var(--oro); border-radius: 50%; font-size: 14px; line-height: 1; font-variant-numeric: tabular-nums }
+.plg summary { padding: 8px 0; color: var(--link); cursor: pointer }
+#sim-botones { margin-top: 12px }
+#sim-marco iframe { display: block; width: 100%; height: min(80vh, 760px); margin-top: 24px; border: 1px solid var(--line2); border-radius: 14px; background: #333; scroll-margin-top: 72px }
+
 footer { padding-block: 32px; border-top: 1px solid #f1ece41f; background: var(--pcb); color: #a8a096; font-size: 14px; line-height: 20px }
 footer a { color: #f1ece4 }
 
+@media (max-width: 1000px) {
+  .sala { grid-template-columns: 200px minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr) }
+  .lado { grid-row: 1 / 3 }
+  #ch-avance { grid-column: 2; grid-row: 1; max-height: 40dvh; padding: 12px 20px; border: 0; border-bottom: 1px solid var(--line) }
+}
+@media (hover: none) {
+  .quitar { opacity: 1 }
+}
 @media (max-width: 860px) {
   .tl, .hg { grid-template-columns: minmax(0, 1fr); gap: 32px }
 }
@@ -261,6 +342,18 @@ footer a { color: #f1ece4 }
   .dev { margin-inline: 8px }
   .ruta { grid-template-columns: repeat(2, minmax(0, 1fr)) }
   .os button, .ch button { min-height: 44px }
+}
+@media (max-width: 640px) {
+  .sala { display: flex; flex-direction: column }
+  .lado { flex: none; padding: 8px 12px; border: 0; border-bottom: 1px solid var(--line) }
+  .lado h2 { display: none }
+  .lado div { display: flex; gap: 4px; overflow-x: auto; scrollbar-width: none }
+  .lado div:not(:empty) + div { margin-top: 4px }
+  .lado button { flex: none; width: auto; min-height: 44px; margin: 0; padding: 4px 12px }
+  .alm { width: auto }
+  #ch-avance { flex: none; order: 1 }
+  .hilo { flex: 1; order: 2 }
+  .tarjeta { padding: 20px }
 }
 @media (max-width: 600px) {
   .stack thead { display: none }

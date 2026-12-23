@@ -1,12 +1,16 @@
 <!DOCTYPE html>
 <html lang="es"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data: blob:; connect-src https://*.supabase.co; frame-src https://wokwi.com; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
 <title>Tu kit ESP32-S3</title>
-<meta name="description" content="Manual interactivo en español para una placa ESP32-S3 con pantalla táctil de 2,8 pulgadas. Guía de instalación del Arduino IDE, trece proyectos paso a paso con código, un laboratorio interactivo de filtros de sonido, un preparador de fotos, taller de piezas 3D con visor y formulario de pedido por correo, y mapa de componentes de la placa. Naranja y negro, con la placa dibujada.">
+<meta name="description" content="Manual interactivo en español para una placa ESP32-S3 con pantalla táctil de 2,8 pulgadas. Guía de instalación del Arduino IDE, trece proyectos paso a paso con código, un laboratorio interactivo de filtros de sonido, un preparador de fotos, taller de piezas 3D con visor y formulario de pedido por correo, y mapa de componentes de la placa.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
 <link rel="stylesheet" href="estilos.css">
+<script src="marco.js"></script>
 </head><body>
-<header class="w"><nav id="nav" aria-label="Partes del manual"><a href="#inicio">Inicio</a><a href="#instalar">Instalar</a><a href="#proyectos">Proyectos</a><a href="#taller">Taller 3D</a><a href="#componentes">La placa</a></nav></header>
+<header class="w"><nav id="nav" aria-label="Partes del manual"><a href="#inicio">Inicio</a><a href="#instalar">Instalar</a><a href="#proyectos">Proyectos</a><a href="#taller">Taller 3D</a><a href="#componentes">La placa</a><a href="#simulador">Simulador</a><a href="#chat" id="m-chat" hidden>Mensajes</a><a href="#cuenta" id="m-cuenta">Entrar</a></nav></header>
+<p id="aviso" class="w" role="status" hidden></p>
 <main>
 <section id="v-inicio">
 <div class="hero w"><div class="g"><div><h1>Tu kit ESP32-S3</h1><p>Un ordenador del tamaño de una tarjeta, con pantalla táctil, WiFi, micrófono y altavoz. Aquí tienes todo para programarlo, desde cero hasta tu propio compañero con IA.</p><div class="row"><a class="b p" href="#instalar">Empezar a instalar</a><a class="b" href="#proyectos">Ver los proyectos</a></div></div>
@@ -37,7 +41,7 @@
 <div><h2 id="pzt"></h2><p id="pzd"></p><dl id="pzf"></dl><h3>Color</h3><div class="sw" id="col" role="group" aria-label="Color"></div><p id="colt" class="mut"></p></div></div></div>
 <div class="top w sec"><h2>Haz tu pedido</h2><p>Se abre un correo ya escrito. Solo tienes que pulsar enviar.</p><div class="tl"><form class="ped" id="ped"><label for="f-nom">Tu nombre</label><input id="f-nom" maxlength="60" autocomplete="name"><label for="f-pro">Para el proyecto</label><select id="f-pro"></select><label for="f-can">Cantidad</label><input id="f-can" type="number" min="1" max="5" value="1"><label for="f-not">Algo más que deba saber</label><textarea id="f-not" rows="4" maxlength="600" placeholder="Un nombre grabado, un cambio de medida, un enlace a otro modelo…"></textarea></form>
 <div><div class="mail"><div><span class="mut">Para:</span> <span id="m-para"></span></div><div><span class="mut">Asunto:</span> <b id="m-as"></b></div><pre id="m-cu"></pre></div><div class="row"><a class="b p" id="m-gm" target="_blank" rel="noopener">Abrir en Gmail</a><a class="b" id="m-ml">Otra app de correo</a><button class="b" id="m-cp">Copiar</button></div><p id="m-st" role="status" class="mut"></p></div></div></div>
-<div class="w sec"><h2>Antes de imprimir</h2><p>Las piezas están hechas con las medidas del plano oficial y comprobadas por ordenador contra un modelo de la placa, pero todavía no se han impreso. Imprime primero una y pruébala antes de sacar el resto.</p><p>PLA vale para todas; usa PETG si va a estar al sol. Capa de 0,2 mm, 3 paredes y relleno del 15 %. Los tornillos hacen su propia rosca en el plástico: apriétalos suave.</p></div>
+<div class="w sec"><h2>Antes de imprimir</h2><p>Las piezas siguen las medidas del plano oficial de la placa. Cada impresora ajusta distinto: imprime primero una y pruébala antes de sacar el resto.</p><p>PLA vale para todas; usa PETG si va a estar al sol. Capa de 0,2 mm, 3 paredes y relleno del 15 %. Los tornillos hacen su propia rosca en el plástico: apriétalos suave.</p></div>
 </section>
 
 <section id="v-componentes" hidden>
@@ -46,7 +50,23 @@
 <div class="top w sec"><h2>Lo que hay en la caja</h2><div class="caja"><div><h3>Placa con pantalla</h3><p>Freenove FNK0104B: 2,8", táctil, 86 × 50 mm.</p></div><div><h3>Altavoz</h3><p>Se enchufa en SPEAKER. No toques el cono del centro.</p></div><div><h3>Cable USB-C</h3><p>De datos, no solo de carga. Guárdalo para programar.</p></div><div><h3>Cable de 4 hilos</h3><p>De conector pequeño a pines sueltos, para sensores.</p></div><div><h3>Cable de 2 hilos</h3><p>Adaptador para la batería, que se compra aparte.</p></div></div></div>
 <div class="w sec"><h2>Qué puedes conectarle</h2><p>Todo a 3,3 V salvo que se indique, y siempre con el USB desenchufado mientras tocas cables.</p><table class="stack"><thead><tr><th>Añadido</th><th>Para qué</th><th>Dónde</th><th>Ten en cuenta</th><th>¿Va bien?</th></tr></thead><tbody id="addt"></tbody></table></div>
 </section>
+
+<section id="v-simulador" hidden>
+<div class="top w sec"><h1>Simulador</h1><p>Prueba tus programas sin la placa. Wokwi simula un ESP32-S3 con pantalla táctil y LED, conectados a los mismos pines que los tuyos.</p></div>
+<div class="w sec"><h2>Monta la pizarra mágica</h2><ol class="st" id="sim-pasos"></ol>
+<div class="row" id="sim-botones"><button class="b p" id="sim-abrir">Abrir el simulador aquí</button><a class="b" href="https://wokwi.com/projects/new/esp32-s3" target="_blank" rel="noopener noreferrer">Abrir en otra pestaña</a></div>
+<p class="mut">Va mejor en un ordenador. Para guardar tu proyecto, ábrelo en otra pestaña y entra con tu cuenta de Wokwi, que es distinta de la de esta web.</p>
+<div id="sim-marco"></div></div>
+<div class="top w sec"><h2>Qué puedes simular</h2><p>La pizarra de esta página usa librerías que Wokwi conoce. Los proyectos del manual usan las librerías propias de tu placa, así que pruébalos en ella. Para practicar con WiFi, la red del simulador se llama <code>Wokwi-GUEST</code> y no tiene contraseña.</p></div>
+</section>
+
+<section id="v-chat" hidden><div id="chat" class="w"></div></section>
+
+<section id="v-cuenta" hidden>
+<div class="top w sec"><h1>Tu cuenta</h1><p>Guarda tu progreso, síguelo desde cualquier dispositivo y pregunta tus dudas.</p></div>
+<div class="w sec" id="cuenta"></div>
+</section>
 </main>
 <footer class="w"><p>Medidas, pines y librerías: documentación de <a href="https://github.com/Freenove/Freenove_ESP32_S3_Display">Freenove</a>. Datos del tiempo: <a href="https://open-meteo.com/">Open-Meteo</a>.</p></footer>
-<script src="contenido.js"></script><script src="codigo.js"></script><script src="pantallas.js"></script><script src="lab.js"></script><script src="fotos.js"></script><script src="app.js"></script>
+<script src="contenido.js"></script><script src="codigo.js"></script><script src="pantallas.js"></script><script src="lab.js"></script><script src="fotos.js"></script><script src="simulador.js"></script><script src="app.js"></script><script src="config.js"></script><script src="nube.js"></script><script src="comunidad.js"></script>
 </body></html>

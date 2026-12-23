@@ -1,6 +1,5 @@
-/* Preparador de fotos: recorta a 320 x 240 y las mete en un ZIP, todo dentro del navegador */
 window.FOTOS=(caja,guardar)=>{
-  caja.innerHTML=`<div class="ped" style="max-width:520px"><label for="ft-f" style="margin-top:0">Elige tus fotos (hasta 200)</label><input type="file" id="ft-f" accept="image/*" multiple><label class="tk"><input type="checkbox" id="ft-r" checked> Recortar para llenar la pantalla</label></div><div class="mini" id="ft-m"></div><div class="row"><button class="b p" id="ft-b" disabled>Descargar fotos para la placa</button></div><p id="ft-s" class="mut" role="status">Las fotos no salen de tu ordenador.</p>`;
+  caja.innerHTML=`<div class="ped estrecha"><label for="ft-f">Elige tus fotos (hasta 200)</label><input type="file" id="ft-f" accept="image/*" multiple><label class="tk"><input type="checkbox" id="ft-r" checked> Recortar para llenar la pantalla</label></div><div class="mini" id="ft-m"></div><div class="row"><button class="b p" id="ft-b" disabled>Descargar fotos para la placa</button></div><p id="ft-s" class="mut" role="status">Las fotos no salen de tu ordenador.</p>`;
   const q=s=>caja.querySelector(s);let L=[],F=[],turno=0;
   async function hacer(){const yo=++turno,n=[];q('#ft-m').textContent='';q('#ft-b').disabled=true;let mal=0;
     for(const f of F){q('#ft-s').textContent=`Preparando ${n.length+mal+1} de ${F.length}…`;try{const im=await createImageBitmap(f),c=document.createElement('canvas'),g=c.getContext('2d'),R=q('#ft-r').checked,k=R?Math.max(320/im.width,240/im.height):Math.min(320/im.width,240/im.height);
