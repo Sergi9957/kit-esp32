@@ -1,0 +1,260 @@
+const REPO='https://github.com/Freenove/Freenove_ESP32_S3_Display';
+const LIB=REPO+'/raw/main/Libraries/FNK0104AB/';
+const ECO=REPO+'/raw/main/Tutorial_With_Touch/Sketches/Sketch_07.2_Echo/';
+const WIFI_PASO=['Guarda tu WiFi aparte','En el Arduino IDE pulsa los tres puntos de arriba a la derecha, «New Tab», y llama al archivo <code>secretos.h</code>. Pega dentro el código de abajo con tu WiFi. Así puedes enseñar tu programa sin enseñar tu clave.'];
+
+window.PROYECTOS=[
+{id:'pizarra',n:'01_pizarra',t:'Pizarra mágica',nivel:1,tiempo:'40 minutos',pieza:'atril',
+ lema:'Dibuja con el dedo, con siete colores y tres grosores.',
+ aprende:['setup y loop','leer el táctil','condiciones y coordenadas'],extra:[],
+ pasos:[
+  ['Crea el programa','En el Arduino IDE: <b>File → New Sketch</b>. Borra lo que trae y pega el código de abajo.'],
+  ['Súbelo','Pulsa la flecha <b>Upload</b>. La primera vez tarda unos minutos, porque compila todo; las siguientes van mucho más rápido.'],
+  ['Prueba los bordes','Toca las cuatro esquinas y comprueba que el trazo sale bajo el dedo.'],
+  ['Cambia de color y grosor','Los siete cuadros eligen color. El gris con un punto cambia el grosor. «Borra» limpia la hoja.'],
+  ['Busca el giro','Localiza la función <code>tocar()</code>. El táctil está montado en vertical y la pantalla la usamos en horizontal, así que hay que intercambiar X e Y. Es el mismo código en todos los proyectos.']],
+ como:'Todo programa de Arduino tiene dos partes: <code>setup()</code> se ejecuta una vez, al encender, y <code>loop()</code> se repite sin parar. Aquí, en cada vuelta se pregunta si hay un dedo. La pantalla no te da una línea, te da un punto cada pocos milisegundos. El programa recuerda el punto anterior y lo une con el nuevo. Cuando levantas el dedo, olvida el anterior; si no, uniría dos dibujos distintos.',
+ retos:['Cambia la paleta por tus colores.','Añade un modo arcoíris que cambie de color solo.','Modo espejo: dibuja a la vez en <code>x</code> y en <code>319 - x</code>.']},
+{id:'bola',n:'02_bola_magica',t:'Bola de respuestas',nivel:1,tiempo:'1 hora',pieza:'atril',
+ lema:'Piensa una pregunta, toca y la bola decide por ti.',
+ aprende:['struct','números al azar','animaciones'],extra:[],
+ pasos:[
+  ['Pega y sube el código','Toca la pantalla: la bola se agita, el LED parpadea y sale una respuesta.'],
+  ['Escribe las tuyas','Edita la lista <code>respuestas</code>. Cada una tiene dos líneas de unos 14 caracteres y un color.'],
+  ['Añade más','Copia una línea y cámbiala. No hay que tocar nada más: <code>CUANTAS</code> las cuenta sola.'],
+  ['Juega con la agitación','Cambia el 12 de la animación por 30 y el <code>delay(60)</code> por 25.']],
+ como:'Un <code>struct</code> junta datos que van unidos: aquí, dos líneas de texto y un color. El azar sale de <code>esp_random()</code>, que usa ruido físico del chip, así que no se repite la misma secuencia al encender.',
+ retos:['Conviértela en un dado que dibuje los puntos.','Que nunca salga dos veces seguidas la misma respuesta.','Cuenta cuántos «sí» y «no» llevas.']},
+{id:'reloj',n:'03_reloj',t:'Reloj con el tiempo',nivel:2,tiempo:'Una tarde',pieza:'caja',
+ lema:'Hora de internet, fecha y el cielo de tu ciudad.',
+ aprende:['WiFi','pedir datos a una API','JSON'],extra:['Librería ArduinoJson'],
+ pasos:[
+  ['Instala ArduinoJson','En <b>Library Manager</b> (icono de libros) busca <b>ArduinoJson</b>, de Benoit Blanchon, e instala la versión 7.'],
+  WIFI_PASO,
+  ['Pon tu ciudad','Busca «coordenadas de» y tu ciudad. Cambia <code>LATITUD</code> y <code>LONGITUD</code>. En casi toda España la longitud es negativa.'],
+  ['Sube el código','Tiene que ser una red de <b>2,4 GHz</b>: esta placa no ve las de 5 GHz.'],
+  ['Mira de dónde salen los datos','Abre en el navegador la dirección que empieza por <code>https://api.open-meteo.com</code>, con tu latitud y longitud. Verás el mismo texto que lee la placa.']],
+ como:'La placa hace lo mismo que tu navegador: pide una dirección y recibe texto. Ese texto viene en JSON, y ArduinoJson lo convierte en algo parecido a carpetas: <code>doc["current"]["temperature_2m"]</code>. La hora la da un servidor NTP y la línea <code>CET-1CEST…</code> explica cuándo cambia la hora en la península.',
+ retos:['En Canarias usa <code>WET0WEST,M3.5.0/1,M10.5.0</code>.','Que los números sean de otro color por la noche.','Añade una cuenta atrás de días para tus exámenes.'],
+ archivos:[['secretos.h','secretos.h']]},
+{id:'pomodoro',n:'04_pomodoro',t:'Temporizador de estudio',nivel:2,tiempo:'Una tarde',pieza:'atril',
+ lema:'25 minutos de estudio, 5 de descanso, y aviso con luz.',
+ aprende:['máquina de estados','millis en vez de delay','botones táctiles'],extra:[],
+ pasos:[
+  ['Prueba en corto','Cambia <code>ESTUDIO</code> a <code>10</code> y <code>DESCANSO</code> a <code>5</code>. Son segundos: verás el ciclo completo en un momento.'],
+  ['Sube y pulsa EMPEZAR','El LED se pone rojo al estudiar y verde al descansar. Al terminar, la pantalla parpadea.'],
+  ['Vuelve a los tiempos buenos','Restaura <code>25UL * 60</code> y <code>5UL * 60</code>.'],
+  ['Cuenta tus rondas','Cada ronda completa añade un punto rojo encima de los botones.']],
+ como:'Si usaras <code>delay(1000)</code> para contar segundos, la placa estaría ciega ese segundo y se perderían toques. En su lugar pregunta «¿ha pasado ya un segundo?» con <code>millis()</code>, muchas veces por segundo. Además, el programa siempre está en una fase: estudiar o descansar. Eso es una máquina de estados.',
+ retos:['Descanso largo de 15 minutos cada cuatro rondas.','Elige asignatura antes de empezar.','Guarda las rondas aunque se apague: busca la librería Preferences.']},
+{id:'botonera',n:'05_botonera',t:'Botonera para el PC',nivel:2,tiempo:'Una tarde',pieza:'atril',
+ lema:'Nueve botones táctiles: copiar, pegar, capturar pantalla, volumen y más.',
+ aprende:['teclado USB (HID)','listas de datos','un toque, una acción'],extra:['Ninguna librería más'],
+ pasos:[
+  ['Cambia el modo USB','En <b>Tools → USB Mode</b> elige <b>USB-OTG (TinyUSB)</b>. Es lo que permite que el ordenador vea la placa como un teclado.'],
+  ['¿Tienes un Mac?','Cambia <code>ES_MAC</code> a <code>true</code>. Usará Cmd en vez de Ctrl y los atajos de captura y bloqueo de Mac.'],
+  ['Sube el código','Al terminar, pulsa <b>RESET</b>. En un Mac puede salir el asistente de teclado: ciérralo.'],
+  ['Pruébala sin riesgo','Abre un documento vacío, selecciona un texto y toca COPIAR y PEGAR.'],
+  ['Pon tus atajos','Edita la lista <code>botones</code>: el texto, hasta tres teclas y el color. Los nombres de las teclas especiales empiezan por <code>KEY_</code>.'],
+  ['Para volver a los otros proyectos','Mantén <b>BOOT</b>, pulsa y suelta <b>RESET</b>, suelta BOOT y elige el puerto que aparezca. Devuelve <b>USB Mode</b> a <b>Hardware CDC and JTAG</b> y sube el siguiente programa.']],
+ como:'Cuando enchufas un teclado, le dice al ordenador «soy un teclado» con un protocolo llamado HID. La placa dice lo mismo. Pulsar un atajo es apretar varias teclas seguidas sin soltar y luego soltarlas todas: eso hacen <code>press</code> y <code>releaseAll</code>. La variable <code>pulsado</code> evita que un toque largo copie cincuenta veces.',
+ retos:['Dos páginas de botones y uno para cambiar entre ellas.','Una página para tu programa de diseño o de programación.','Que un botón escriba tu correo entero con <code>teclado.print()</code>. Para que salga bien la arroba, arranca con <code>teclado.begin(KeyboardLayout_es_ES)</code>.'],
+ aviso:'No guardes contraseñas en los botones: cualquiera que coja la placa las tendría. Y pide permiso antes de enchufarla a un ordenador que no sea tuyo.'},
+{id:'marco',n:'06_marco',t:'Marco de fotos',nivel:2,tiempo:'Una tarde',pieza:'caja',fotos:true,
+ lema:'Tus fotos en bucle, con fundido entre una y otra.',
+ aprende:['archivos y carpetas','imágenes comprimidas','brillo con PWM'],extra:['Tarjeta microSD de 32 GB o menos','Lector de tarjetas para el ordenador','Librería TJpg_Decoder'],
+ pasos:[
+  ['Instala la librería de fotos','Descarga <a href="'+LIB+'TJpg_Decoder_v1.1.0.zip">TJpg_Decoder</a> y añádela con <b>Sketch → Include Library → Add .ZIP Library</b>.'],
+  ['Prepara la microSD','Tiene que estar en <b>FAT32</b>. Las de 32 GB o menos suelen venir así. Métela con el USB desenchufado hasta que haga tope.'],
+  ['Prepara las fotos','Usa la herramienta de aquí abajo. Descomprime el ZIP y copia la carpeta <code>fotos</code> en la tarjeta.'],
+  ['Sube el código','Cambia de foto sola cada 8 segundos. Toca la mitad derecha para avanzar y la izquierda para volver.'],
+  ['Ajusta el ritmo','Cambia <code>CADA</code>. Está en milisegundos: 60000 es un minuto.']],
+ leccion:`<h2>Prepara tus fotos</h2><p>Una foto de móvil tiene unas 150 veces más puntos que esta pantalla. Aquí se quedan en 320 × 240, justo su tamaño, y cargan mucho más rápido.</p><div id="fotos"></div>`,
+ como:'Una foto sin comprimir a este tamaño ocupa 150 KB; en JPG, unos 25. La librería la descomprime en cuadraditos y llama a <code>pintarTrozo()</code> con cada uno, así no hace falta tenerla entera en memoria. El fundido es PWM: la luz de fondo se enciende y apaga 5.000 veces por segundo, y lo que cambia es cuánto rato está encendida en cada vuelta.',
+ retos:['Orden aleatorio sin repetir hasta verlas todas.','Pon la hora encima de la foto con lo que aprendiste en el reloj.','Que baje el brillo por la noche.']},
+{id:'loro',n:'07_loro',t:'Loro cambiavoces',nivel:2,tiempo:'Dos tardes',pieza:'caja',lab:true,
+ lema:'Te graba y te repite con cinco voces. Por el camino aprendes filtros de señales.',
+ aprende:['sonido digital','filtros paso bajo y paso alto','frecuencia de muestreo'],extra:['Altavoz (viene en la caja)'],
+ pasos:[
+  ['Juega primero con el laboratorio','Está justo debajo de estos pasos. Escucha las cinco voces y mueve los controles: son los mismos números que usa el programa.'],
+  ['Conecta el altavoz','Con el USB desenchufado, mete el conector en <b>SPEAKER</b>. Solo entra en una posición: no lo fuerces.'],
+  ['Guarda el sketch','<b>File → Save As</b> y llámalo <code>07_loro</code>. Así se crea su carpeta.'],
+  ['Copia tres archivos','Descarga <a href="'+ECO+'es8311.cpp">es8311.cpp</a>, <a href="'+ECO+'es8311.h">es8311.h</a> y <a href="'+ECO+'es8311_reg.h">es8311_reg.h</a> del ejemplo oficial y ponlos en esa carpeta. Son el manejador del chip de sonido. Cierra y vuelve a abrir el sketch.'],
+  ['Comprueba PSRAM','En <b>Tools → PSRAM</b> tiene que estar <b>OPI PSRAM</b>. La grabación ocupa casi 100 KB.'],
+  ['Sube y habla','Toca la parte de arriba, habla tres segundos cerca de la placa y espera. El micrófono está en una esquina, junto al conector IO.'],
+  ['Compara con y sin filtros','Elige RADIO, graba, pulsa <b>FILTROS</b> para apagarlos y repite la misma frase. La diferencia es solo lo que hace el filtro.'],
+  ['Añade tu voz','Diseña una en el laboratorio y pega su línea en la lista <code>voces</code> en lugar de NORMAL.']],
+ leccion:`<h2>El principio: filtrar una señal</h2>
+<h3>Un sonido es una mezcla</h3><p>El micrófono mide la presión del aire 16.000 veces por segundo y guarda cada medida como un número. Esa lista es la <b>señal</b>. Cualquier señal se puede ver como una suma de ondas: las lentas son graves y las rápidas son agudas. Se cuentan en hercios (Hz), vueltas por segundo.</p>
+<h3>Un filtro deja pasar unas ondas y frena otras</h3><p>El más sencillo cabe en una línea:</p><p><code>y = y + a * (x - y)</code></p><p><b>x</b> es la muestra que entra, <b>y</b> la que sale y <b>a</b> un número entre 0 y 1. La salida persigue a la entrada, pero cada vez recorre solo una parte de lo que le falta. Si la entrada cambia despacio, la alcanza. Si cambia muy rápido, no le da tiempo y esa onda casi desaparece.</p>
+<ul><li><b>Paso bajo:</b> esa línea. Deja los graves y quita los agudos.</li><li><b>Paso alto:</b> el sonido original menos el paso bajo. Si le restas los graves, quedan los agudos.</li><li><b>Paso banda:</b> los dos seguidos. Solo queda el centro.</li></ul>
+<p>La <b>frecuencia de corte</b> decide dónde empieza a frenar. El programa la convierte en <b>a</b> con <code>a = 1 - exp(-2 * PI * corte / 16000)</code>. En electrónica se hace lo mismo con una resistencia y un condensador: es el filtro RC que verás en clase.</p>
+<h2>Laboratorio</h2><p>Arriba a la izquierda están los graves, a la derecha los agudos.</p><div id="lab"></div>
+<h2>Tres experimentos</h2><ol><li><b>Ve la forma del filtro.</b> Elige «Ruido» y «Normal», y baja el control de agudos. El ruido contiene todas las frecuencias, así que su silueta copia la del filtro.</li>
+<li><b>Caza un sonido fantasma.</b> Elige «Pitido de 6000 Hz» y «Ardilla», y apaga los filtros. Al acelerarlo debería sonar a 10.200 Hz, pero con 16.000 muestras por segundo no cabe nada por encima de 8.000. Se refleja y aparece en 5.800 Hz: un sonido que nunca existió. Se llama <b>aliasing</b>.</li>
+<li><b>Ahora frénalo.</b> Enciende los filtros y baja los agudos hasta 1500 Hz. El fantasma casi desaparece. Por eso se filtra <b>antes</b> de acelerar. El precio es una voz más apagada: todo filtro es un compromiso.</li></ol>`,
+ como:'El programa hace tres cosas en orden. <b>Filtra</b> la grabación con <code>PasoBajo</code>. <b>Multiplica</b> por una onda si la voz es de robot. Y <b>cambia la velocidad</b> al reproducir: si avanza 1,7 muestras cada vez, todo dura menos y suena más agudo. Ojo, cambiar la velocidad no es filtrar: el filtro quita frecuencias y la velocidad las mueve de sitio. Las voces salen de combinar las dos cosas.',
+ retos:['El eco también es un filtro: suma a cada muestra la mitad de la que sonó 3.200 posiciones antes (0,2 segundos). Recorre la lista del principio al final.','El programa encadena cuatro pasos bajos. Prueba con uno solo y con ocho: cuantos más, más en seco corta.','Investiga el filtro <b>biquad</b>: con dos muestras de memoria corta mucho mejor. Es el que usan los ecualizadores.','Dibuja en la pantalla la onda antes y después de filtrar.']},
+{id:'musica',n:'08_musica',t:'Reproductor de música',nivel:3,tiempo:'Un fin de semana',pieza:'caja',
+ lema:'Tus MP3 desde la microSD, con lista, pausa y volumen.',
+ aprende:['decodificar MP3','hacer varias cosas a la vez','avisos de una librería'],extra:['Altavoz (viene en la caja)','Tarjeta microSD de 32 GB o menos','Librería ESP32-audioI2S'],
+ pasos:[
+  ['Instala la librería de audio','Descarga <a href="'+LIB+'ESP32-audioI2S_v3.0.13.zip">ESP32-audioI2S</a> (30 MB) y añádela con <b>Add .ZIP Library</b>.'],
+  ['Prepara la microSD','Tiene que estar en <b>FAT32</b>. Las de 32 GB o menos suelen venir así. Métela con el USB desenchufado hasta que haga tope.'],
+  ['Copia tu música','Crea en la tarjeta una carpeta <code>musica</code>, sin tilde, y mete archivos <b>.mp3</b>. Los de Spotify no sirven: están protegidos.'],
+  ['Guarda el sketch y copia tres archivos','Llámalo <code>08_musica</code> y pon en su carpeta <code>es8311.cpp</code>, <code>es8311.h</code> y <code>es8311_reg.h</code>, los mismos del loro.'],
+  ['Comprueba dos ajustes','<b>PSRAM: OPI PSRAM</b> y <b>Partition Scheme: 16M Flash (3MB APP/9.9MB FATFS)</b>. Este programa es grande y con el reparto de fábrica puede no caber.'],
+  ['Sube y dale al play','Abajo tienes anterior, pausa, siguiente y volumen. Al acabar una canción pasa sola a la otra.']],
+ como:'La placa lee un trozo de MP3, lo descomprime y lo manda al chip de sonido, sin parar. Eso lo hace <code>audio.loop()</code>, y si el programa se entretiene, la música se corta. Por eso el táctil se mira solo cada 60 milisegundos y la barra se pinta una vez por segundo. Al terminar una canción, la librería llama a <code>audio_eof_mp3()</code>: no hace falta preguntarle todo el rato.',
+ retos:['Reproducción aleatoria.','Que recuerde la canción y el volumen al apagar, con Preferences.','Ecualizador: la librería tiene <code>setTone(graves, medios, agudos)</code>. Son los filtros que viste en el loro.']},
+{id:'ladrillos',n:'09_ladrillos',t:'Rompeladrillos',nivel:3,tiempo:'Un fin de semana',pieza:'consola',
+ lema:'Un juego completo: niveles, vidas y puntos.',
+ aprende:['física básica','colisiones','dibujar sin parpadeo'],extra:[],
+ pasos:[
+  ['Comprueba PSRAM','<b>Tools → PSRAM → OPI PSRAM</b>. El juego guarda una copia entera de la pantalla: 150 KB.'],
+  ['Sube y juega','Arrastra el dedo por abajo para mover la pala. Con cada nivel la bola va más rápido.'],
+  ['Cambia la dificultad','En <code>saque()</code> está la velocidad y en <code>PALA_W</code> el ancho de la pala.'],
+  ['Entiende el rebote','Lee <code>mover()</code> con calma. Todo el juego está ahí: sumar velocidad, mirar si choca y dar la vuelta.'],
+  ['Hazlo tuyo','Cambia los colores, el texto de inicio y la forma de los ladrillos.']],
+ como:'Si dibujas directamente en la pantalla, se ve borrar y pintar: parpadea. Por eso pinta en un <b>sprite</b>, una hoja en memoria, y al final vuelca la hoja entera. La bola solo es una posición <code>(bx, by)</code> y una velocidad <code>(vx, vy)</code>.',
+ retos:['Ladrillos que necesiten dos golpes.','Premios que caen y ensanchan la pala.','Guarda el récord con Preferences.']},
+{id:'mascota',n:'10_mascota',t:'Mascota de escritorio',nivel:3,tiempo:'Un fin de semana',pieza:'robot',
+ lema:'Te sigue con la mirada, se alegra con mimos y se duerme.',
+ aprende:['personajes con estados','movimiento suave','trigonometría útil'],extra:[],
+ pasos:[
+  ['Sube el código','Necesita <b>OPI PSRAM</b>, como el juego.'],
+  ['Conócela','Pasa el dedo despacio: los ojos lo siguen. Acaríciala un rato y sonreirá.'],
+  ['Déjala tranquila','Tras un minuto se duerme y el LED respira en azul. Para probarlo antes, cambia <code>60000</code> por <code>8000</code>.'],
+  ['Cámbiale la cara','Los ojos están en <code>ojo()</code> y la boca en <code>dibujar()</code>. Prueba otros tamaños y colores.'],
+  ['Pónle cuerpo','El marco robot del taller 3D tiene orejas y antena.']],
+ como:'Los ojos no saltan a su destino: cada fotograma recorren una cuarta parte de lo que falta. Esa línea, <code>mirarX += (destinoX - mirarX) * 0.25</code>, es lo que la hace parecer viva. Los arcos de la sonrisa salen de <code>cos</code> y <code>sin</code>.',
+ retos:['Que se enfade si la tocas demasiado.','Júntala con el loro: que abra la boca al hablar.','Que bostece según la hora del reloj.']},
+{id:'estacion',n:'11_estacion',t:'Estación ambiental',nivel:3,tiempo:'Un fin de semana',pieza:'pared',pieza2:'sensor',
+ lema:'Mide tu habitación, dibuja 24 horas y lo ves desde el móvil.',
+ aprende:['conectar un sensor','bus I2C','servidor web propio'],extra:['Módulo BME280 de 3,3 V','Cable de 4 hilos (viene en la caja)','Librería Adafruit BME280'],
+ pasos:[
+  ['Instala la librería','En Library Manager busca <b>Adafruit BME280 Library</b> e instala también lo que te pida (<b>Install all</b>).'],
+  ['Desenchufa el USB','Los cables se conectan siempre sin corriente.'],
+  ['Conecta cuatro hilos','Del conector <b>I2C</b> al sensor: 3.3V con VIN o VCC, GND con GND, IO15 con SCL e IO16 con SDA. Guíate por las letras de la placa, no por el color del cable. Míralo en <a href="#componentes">La placa</a>.'],
+  WIFI_PASO,
+  ['Sube el código','Si no encuentra el sensor, lo dice en pantalla. Casi siempre es SDA y SCL cambiados.'],
+  ['Ábrelo en el móvil','Con el móvil en el mismo WiFi, escribe la dirección que sale abajo en la pantalla.']],
+ como:'I2C permite conectar muchos aparatos con solo dos hilos de datos, porque cada uno tiene una dirección. El táctil es el 0x38, el sonido el 0x18 y tu sensor el 0x76 o 0x77. Por eso el sensor puede compartir cables con el táctil sin molestarse.',
+ retos:['Aviso en pantalla cuando la humedad pase del 65 %.','Guarda los datos en una microSD y ábrelos en una hoja de cálculo.','Añade una gráfica de humedad.'],
+ aviso:'Muchos módulos baratos vendidos como BME280 son BMP280, que no miden humedad y no funcionan con este código. Comprueba que la descripción diga humedad.',
+ archivos:[['secretos.h','secretos.h']]},
+{id:'mensajes',n:'12_mensajes',t:'Pizarra a dos',nivel:3,tiempo:'Un fin de semana',pieza:'robot',
+ lema:'Dos placas unidas por radio: lo que dibujas aparece en la otra.',
+ aprende:['radio ESP-NOW','diseñar un protocolo','colas entre tareas'],extra:['Dos placas iguales','Ninguna librería más'],
+ pasos:[
+  ['Busca pareja','Hacen falta dos placas del mismo modelo. Vale con que alguien traiga la suya un rato.'],
+  ['Elegid un número','Cambiad <code>GRUPO</code> por otro número, el mismo en las dos. Así no se mezcla con otras parejas que haya cerca.'],
+  ['Subid el mismo programa a las dos','Primero una y luego la otra. Fíjate en el puerto: cambia con cada placa.'],
+  ['Dibujad','Cada trazo viaja en un paquete de 13 bytes. Los botones de abajo mandan un aviso y encienden el LED de la otra.'],
+  ['Medid el alcance','Alejaos poco a poco. Las paredes gruesas y el metal lo acortan mucho.']],
+ como:'ESP-NOW usa la radio del WiFi sin router y sin internet, de placa a placa. Los dos lados tienen que entender lo mismo, y eso es un protocolo: aquí, la estructura <code>Paquete</code>. Cuando llega uno, la radio interrumpe lo que sea; por eso <code>alRecibir()</code> solo lo deja en una cola y el programa lo recoge con calma. Fíjate en <code>atender()</code>: limita cada número recibido, porque lo que llega de fuera puede venir mal.',
+ retos:['Añade frases vuestras y un botón que haga vibrar o sonar la otra placa.','Que la otra conteste «recibido» y se marque en pantalla.','Para hablar desde casas distintas hace falta internet: investiga MQTT con usuario, contraseña y TLS.'],
+ aviso:'Solo funciona cerca, en la misma casa o en clase. Los mensajes van sin cifrar: otra placa cercana podría leerlos.'},
+{id:'ia',n:'13_ia',t:'Compañero de estudio con IA',nivel:4,tiempo:'Varias semanas',pieza:'robot',
+ lema:'Preguntas desde el móvil y la respuesta sale en la pantalla.',
+ aprende:['cliente y servidor','guardar claves bien','Python'],extra:['Un ordenador encendido como servidor','Python','Clave de API de pago por uso','Librería ArduinoJson'],
+ pasos:[
+  ['Entiende el dibujo','Móvil → placa → tu ordenador → IA, y vuelta. La placa nunca tiene la clave de la IA: si alguien coge la placa, no puede gastar tu dinero.'],
+  ['Consigue la clave','Se crea en <a href="https://platform.claude.com">platform.claude.com</a>. Se paga por uso: carga poco saldo y ponle un límite de gasto.'],
+  ['Prepara el servidor','Instala Python, guarda <code>servidor.py</code> en una carpeta y en la terminal escribe <code>pip install flask anthropic</code>.'],
+  ['Pon las dos claves','Como variables de entorno, nunca dentro del archivo. En Windows (PowerShell): <code>$env:ANTHROPIC_API_KEY="…"</code> y <code>$env:LLAVE_PLACA="…"</code>. En Mac o Linux: <code>export ANTHROPIC_API_KEY="…"</code> y <code>export LLAVE_PLACA="…"</code>.'],
+  ['Arranca','<code>python servidor.py</code>. Si el cortafuegos pregunta, permite solo redes privadas.'],
+  ['Configura la placa','Crea <code>secretos.h</code> con las cuatro líneas de abajo. La IP de tu ordenador la da <code>ipconfig</code> en Windows, <code>ipconfig getifaddr en0</code> en Mac o <code>hostname -I</code> en Linux.'],
+  ['Pregunta','Sube el código y abre en el móvil la dirección que sale arriba en la pantalla. O toca DATO, RETO o ANIMO.']],
+ como:'Es la arquitectura de casi cualquier aplicación: una pantalla que pregunta, un servidor de confianza que guarda los secretos y un servicio que hace el trabajo pesado. Más adelante, el servidor puede mudarse a la nube con HTTPS sin cambiar la placa más que en una línea.',
+ retos:['Que recuerde las tres últimas preguntas.','Muévelo a la nube: por ejemplo, una función AWS Lambda.','Voz: graba como en el loro, envía el audio y añade reconocimiento de voz en el servidor.'],
+ aviso:'Úsalo solo en la red de casa. No abras puertos del router para llegar desde fuera.',
+ archivos:[['secretos.h','secretos_ia.h'],['servidor.py','servidor.py']]}
+];
+
+window.PIEZAS_INFO={
+ atril:{t:'Atril',usa:['atril'],d:'Sujeta la placa por las dos puntas, inclinada. No lleva tornillos.',tor:'Ninguno',sop:'Sin soportes, tal como sale en el archivo'},
+ caja:{t:'Caja completa',usa:['caja','marco'],d:'Trasera ventilada con huecos para todos los conectores, y marco frontal.',tor:'4 tornillos M3 × 12 de cabeza avellanada',sop:'Sin soportes; el marco va boca abajo'},
+ robot:{t:'Caja robot',usa:['caja','robot'],d:'La misma trasera con un marco que tiene orejas y antena.',tor:'4 tornillos M3 × 12 de cabeza avellanada',sop:'Sin soportes; el marco va boca abajo'},
+ pared:{t:'Soporte de pared',usa:['pared'],d:'Placa trasera con ojo de cerradura para colgarla de un tornillo.',tor:'4 tornillos M3 × 8 y uno de pared de cabeza fina, hasta 3 mm',sop:'Sin soportes'},
+ consola:{t:'Consola de juego',usa:['consola'],d:'Dos empuñaduras a los lados y salida para el cable USB.',tor:'4 tornillos M3 × 8',sop:'Sin soportes. Mide 138 mm de largo'},
+ sensor:{t:'Cápsula para sensor',usa:['sensor'],d:'Cajita ventilada con tapa a presión. Por dentro mide 24 × 20 mm.',tor:'Ninguno',sop:'Sin soportes. Mide tu sensor antes: hay módulos más grandes'},
+ idea:{t:'Mi propia idea',usa:[],d:'Cuenta qué necesitas, con medidas o un enlace al modelo.'}
+};
+
+window.PASOS_INSTALAR=[
+{id:'ide',t:'Instala el Arduino IDE 2',h:'Es el programa donde escribes y envías código a la placa. Descárgalo de la web oficial.',
+ os:{win:'Baja el instalador <b>.exe</b> para Windows 10 o posterior de 64 bits. Acepta los avisos de controladores.',mac:'Elige <b>Apple Silicon</b> o <b>Intel</b> según tu Mac. Abre el <b>.dmg</b> y arrastra Arduino IDE a Aplicaciones.',lin:'Baja el <b>AppImage</b>, dale permiso de ejecución y ábrelo. Si no arranca, instala FUSE. Para poder usar el USB, ejecuta esto y reinicia el ordenador:'},
+ cop:{lin:'sudo usermod -a -G dialout $USER'},link:['Descargar Arduino IDE','https://www.arduino.cc/en/software'],min:10},
+{id:'url',t:'Enséñale qué es un ESP32',h:'Abre <b>File → Preferences</b> (en Mac, <b>Arduino IDE → Settings</b>). Pega esta dirección en <b>Additional boards manager URLs</b> y pulsa OK.',
+ cop:'https://raw.githubusercontent.com/espressif/arduino-esp32/gh-pages/package_esp32_index.json',min:2},
+{id:'core',t:'Instala el paquete esp32, versión 3.2.0',h:'Abre <b>Boards Manager</b>, el icono de la placa a la izquierda. Busca <code>esp32</code>, el de <b>Espressif Systems</b>. En el desplegable elige <b>3.2.0</b> e instala. Es una descarga grande.',
+ ojo:'Usa justo la 3.2.0: es la que prueba el fabricante con sus librerías.',min:15},
+{id:'lib',t:'Añade las tres librerías de la placa',h:'Descarga estos tres archivos y no los descomprimas. Luego, uno a uno: <b>Sketch → Include Library → Add .ZIP Library</b>.',
+ links:[['TFT_eSPI (pantalla)',LIB+'TFT_eSPI_v2.5.43.zip'],['TFT_eSPI_Setups (pines de tu modelo)',LIB+'TFT_eSPI_Setups_v1.3.zip'],['FT6336U (táctil)',LIB+'FT6336U_v1.0.2.zip']],
+ os:{win:'',mac:'Safari descomprime los ZIP solo. Desactívalo en Ajustes → General → «Abrir archivos seguros», o usa otro navegador.',lin:''},
+ ojo:'Si el IDE te ofrece actualizarlas, di que no. La versión normal de TFT_eSPI no conoce tu pantalla y se quedaría en blanco.',min:5},
+{id:'usb',t:'Conecta la placa',h:'Usa el cable USB-C que viene en la caja. La pantalla se encenderá con una demostración: es normal, se borra al subir tu primer programa. Después elige el puerto en <b>Tools → Port</b>.',
+ os:{win:'Aparece como <b>COM3</b>, <b>COM5</b> u otro número. COM1 casi nunca es la placa.',mac:'Se llama algo como <b>/dev/cu.usbmodem…</b>',lin:'Se llama <b>/dev/ttyACM0</b> o parecido.'},min:2},
+{id:'conf',t:'Copia estos ajustes',h:'Están todos en el menú <b>Tools</b>. Toca cada línea para saber qué hace.',ajustes:true,min:3},
+{id:'prueba',t:'Sube el programa de prueba',h:'Pégalo en un sketch nuevo y pulsa la flecha <b>Upload</b>. Si ves «TODO LISTO», el LED verde y el dedo pinta puntos naranjas, ya está.',codigo:'00_prueba',min:5}
+];
+window.AJUSTES=[
+['Board','ESP32S3 Dev Module','El modelo de chip. Está en Tools → Board → esp32.'],
+['USB CDC On Boot','Enabled','Permite que la placa te mande mensajes por el mismo cable USB.'],
+['Flash Size','16MB (128Mb)','El tamaño real de su memoria para programas.'],
+['Partition Scheme','16M Flash (3MB APP/9.9MB FATFS)','Reparte esa memoria: 3 MB para tu programa, de sobra para estos proyectos.'],
+['PSRAM','OPI PSRAM','Activa los 8 MB de memoria extra. Sin esto no van el loro, la música, el juego ni la mascota.'],
+['USB Mode','Hardware CDC and JTAG','Déjalo así. Solo lo cambia el proyecto de la botonera.'],
+['Port','El de tu placa','Cambia según el ordenador. Si no aparece, mira los problemas de abajo.']
+];
+window.PROBLEMAS=[
+['No aparece ningún puerto','Prueba otro puerto USB, sin alargadores. Muchos cables de móvil solo cargan: usa el que viene en la caja. En Linux, ¿reiniciaste después de añadirte al grupo dialout?'],
+['«Failed to connect» o se queda en Connecting…','Mantén pulsado <b>BOOT</b>, pulsa y suelta <b>RESET</b>, y suelta BOOT. Sube otra vez. Al terminar, pulsa RESET.'],
+['La pantalla se queda en blanco o negra','Casi siempre es la librería TFT_eSPI equivocada. Borra la carpeta <code>TFT_eSPI</code> de Documentos/Arduino/libraries y vuelve a instalar los dos ZIP. Comprueba también que tu placa sea la táctil de 2,8".'],
+['La imagen sale al revés','Cambia <code>setRotation(1)</code> por <code>setRotation(3)</code>. Después, en <code>tocar()</code>, usa <code>319 - t.tp[0].y</code> para X y <code>t.tp[0].x</code> para Y.'],
+['El monitor serie no enseña nada','Activa <b>USB CDC On Boot</b>, sube otra vez y pon el monitor a 115200.'],
+['No conecta al WiFi','La placa solo ve redes de 2,4 GHz. Si tu router junta las dos, crea una red de invitados solo de 2,4. Las redes de universidad con usuario y clave no sirven con este código.'],
+['Pone «Sin tarjeta»','La microSD tiene que estar en FAT32, no en exFAT. Sácala, vuelve a meterla hasta el fondo y pulsa RESET.'],
+['Pone «Activa PSRAM»','<b>Tools → PSRAM → OPI PSRAM</b> y sube de nuevo.'],
+['Quiero volver a la demostración de fábrica','Freenove tiene una web que la reinstala desde Chrome o Edge: <a href="https://freenove.com/flasher">freenove.com/flasher</a>. Elige tu modelo exacto, FNK0104B.']
+];
+
+// Coordenadas en mm, vista trasera, a partir del plano oficial
+window.HW=[
+{id:'esp',x:61,y:22.2,w:7.6,h:7.6,t:'ESP32-S3',k:'chip',c:'El cerebro',d:'Dos núcleos a 240 MHz, WiFi de 2,4 GHz y Bluetooth LE. Lleva dentro 8 MB de memoria PSRAM. Aquí corre tu programa.',p:[]},
+{id:'flash',x:54.5,y:21.5,w:5,h:7,t:'Memoria flash',k:'chip',c:'16 MB',d:'Donde se queda guardado tu programa al apagar.',p:[]},
+{id:'ant',x:80,y:17.5,w:5,h:15.5,t:'Antena',k:'ant',c:'WiFi y Bluetooth',d:'Es un dibujo de cobre en la propia placa. No la tapes con metal ni con la mano: pierde señal.',p:[]},
+{id:'usb',x:0,y:20.2,w:7.6,h:9.6,t:'USB-C',k:'metal',c:'Corriente y programas',d:'Alimenta la placa y sube el código. Con pantalla, sonido y batería cargando gasta unos 560 mA: cualquier cargador de móvil sirve.',p:[['GPIO19','USB D−'],['GPIO20','USB D+']]},
+{id:'reset',x:1.7,y:11,w:3.6,h:4.6,t:'RESET',k:'btn',c:'Reiniciar',d:'Vuelve a empezar tu programa desde el principio. No borra nada.',p:[]},
+{id:'boot',x:1.7,y:34.4,w:3.6,h:4.6,t:'BOOT',k:'btn',c:'Modo carga, o tu botón',d:'Pulsado al encender, obliga a la placa a aceptar un programa. El resto del tiempo es un botón normal que puedes leer: está a 0 cuando se pulsa.',p:[['GPIO0','botón']]},
+{id:'flex',x:16,y:4.4,w:13.7,h:12.4,t:'Pantalla ILI9341',k:'flex',c:'2,8", 240 × 320, IPS',d:'La cinta naranja viene de la pantalla. Se ve bien desde cualquier ángulo. El pin 45 controla la luz de fondo.',p:[['GPIO10','CS'],['GPIO46','DC'],['GPIO12','SCLK'],['GPIO11','MOSI'],['GPIO13','MISO'],['GPIO45','luz de fondo']]},
+{id:'touch',x:54.2,y:6.3,w:5.6,h:8.6,t:'Táctil FT6336',k:'con',c:'Capacitivo, como un móvil',d:'Detecta hasta dos dedos. Habla por I2C en la dirección 0x38.',p:[['GPIO16','SDA'],['GPIO15','SCL'],['GPIO17','INT'],['GPIO18','RST']]},
+{id:'spk',x:32.4,y:0,w:8.2,h:4.6,t:'SPEAKER',k:'con',c:'Altavoz',d:'Conector de 1,25 mm y 2 hilos. Admite altavoces de hasta 1,5 W a 8 Ω o 2 W a 4 Ω.',p:[['GPIO1','amplificador: LOW lo enciende']]},
+{id:'codec',x:35.6,y:28.7,w:4.1,h:4.1,t:'Códec ES8311',k:'chip',c:'Traductor de sonido',d:'Convierte el sonido en números y al revés. Dirección I2C 0x18.',p:[['GPIO4','MCLK'],['GPIO5','BCLK'],['GPIO7','WS'],['GPIO8','sonido hacia el altavoz'],['GPIO6','sonido desde el micro']]},
+{id:'mic',x:80,y:8.5,w:3.3,h:2.7,t:'Micrófono',k:'metal',c:'Digitaliza tu voz',d:'Escucha por un agujerito que sale a la cara de la pantalla. No lo tapes ni lo limpies con aire a presión.',p:[]},
+{id:'i2c',x:44.6,y:0,w:11,h:5,t:'I2C',k:'con',c:'El conector para sensores',d:'Da 3,3 V, tierra y los dos hilos I2C. Aquí van casi todos los sensores. Lo comparten el táctil y el sonido, así que las direcciones 0x38 y 0x18 ya están ocupadas.',p:[['GPIO16','SDA'],['GPIO15','SCL'],['GND','tierra'],['3.3V','corriente']]},
+{id:'io',x:62.7,y:0,w:11,h:5,t:'IO',k:'con',c:'Cuatro pines libres para ti',d:'Son solo señales: no tiene corriente ni tierra. Tómalas del conector I2C. Aguantan 3,3 V, nunca 5 V. Para medir voltajes usa el 2 o el 3; el 14 falla con WiFi y el 21 no mide.',p:[['GPIO21','digital'],['GPIO14','digital'],['GPIO3','digital o analógico'],['GPIO2','digital o analógico']]},
+{id:'led',x:43,y:18.2,w:5.3,h:5.3,t:'LED RGB',k:'led',c:'16 millones de colores',d:'Un WS2812: un solo hilo para los tres colores. En el código: <code>rgbLedWrite(42, rojo, verde, azul)</code>.',p:[['GPIO42','datos']]},
+{id:'sd',x:43.6,y:32.6,w:15.2,h:15.2,t:'Ranura microSD',k:'metal',c:'Fotos, música y datos',d:'La tarjeta no viene incluida. Formatéala en FAT32: lo más cómodo es una de 32 GB o menos.',p:[['GPIO38','CLK'],['GPIO40','CMD'],['GPIO39','D0'],['GPIO41','D1'],['GPIO48','D2'],['GPIO47','D3']]},
+{id:'uart',x:29.6,y:44.2,w:11,h:5.2,t:'UART',k:'con',c:'Hablar con otras placas',d:'Un puerto serie para conectar otro microcontrolador o un GPS. Lleva 5 V, útiles para alimentar un servo.',p:[['5V','corriente'],['GND','tierra'],['GPIO43','TXD'],['GPIO44','RXD']]},
+{id:'bat',x:19.2,y:43,w:8.2,h:6.4,t:'BAT',k:'con',c:'Batería, opcional',d:'Para una LiPo de 3,7 V con conector de 1,25 mm. La placa la carga por USB a unos 290 mA. <b>Antes de enchufarla, compara + y − con las marcas de la placa:</b> muchas baterías vienen con los cables al revés y la romperían.',p:[['GPIO9','voltaje, dividido entre 2']]},
+{id:'hole',x:80.2,y:44.2,w:3.6,h:3.6,t:'Agujeros de montaje',k:'hole',c:'Cuatro, para tornillos M3',d:'Miden 3,2 mm y están a 78 × 42 mm entre centros. Las piezas del taller 3D encajan aquí. La placa mide 86 × 50 mm.',p:[]}
+];
+window.ANADIDOS=[
+['BME280','Temperatura, humedad y presión','I2C','3,3 V. Dirección 0x76 o 0x77','sí'],
+['SHT31','Temperatura y humedad','I2C','Dirección 0x44 o 0x45','sí'],
+['BH1750','Cantidad de luz','I2C','Dirección 0x23. Baja el brillo de noche','sí'],
+['VL53L0X','Distancia por láser, hasta 2 m','I2C','Dirección 0x29','sí'],
+['MPU6050','Inclinación y movimiento','I2C','Dirección 0x68. Ideal para juegos','sí'],
+['DS3231','Reloj que no olvida la hora','I2C','Dirección 0x68: choca con el MPU6050','sí'],
+['PIR AM312','Detecta si pasa alguien','IO','Funciona a 3,3 V','sí'],
+['Botón o rueda','Controles físicos','IO','Entre un pin IO y tierra','sí'],
+['Humedad de suelo','Avisa de regar','IO 2 o 3','Elige la capacitiva: se oxida menos','sí'],
+['Tira WS2812','Luces de colores','IO','Más de 8 LED piden fuente de 5 V aparte, con las tierras unidas','ojo'],
+['Servo SG90','Mueve cosas','IO + 5V','Señal en IO14 y corriente del conector UART. Uno pequeño como mucho','ojo'],
+['Relé','Enciende otros aparatos','IO','Solo con aparatos de 5 a 12 V. Nunca con los 230 V del enchufe','ojo'],
+['AHT20 o AHT10','Temperatura y humedad','I2C','Usa la 0x38, igual que el táctil: chocan','no'],
+['HC-SR04 clásico','Distancia por ultrasonidos','IO','Devuelve 5 V y puede dañar el pin. Mejor el VL53L0X','no'],
+['Cámara','Fotos','—','No hay conector ni pines suficientes','no']
+];

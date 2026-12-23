@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8">
+<title>Tu kit ESP32-S3</title>
+<meta name="description" content="Manual interactivo en español para una placa ESP32-S3 con pantalla táctil de 2,8 pulgadas. Guía de instalación del Arduino IDE, trece proyectos paso a paso con código, un laboratorio interactivo de filtros de sonido, un preparador de fotos, taller de piezas 3D con visor y formulario de pedido por correo, y mapa de componentes de la placa. Naranja y negro, con la placa dibujada.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500&family=JetBrains+Mono:wght@400&display=swap">
+<link rel="stylesheet" href="estilos.css">
+</head><body>
+<header class="w"><nav id="nav" aria-label="Partes del manual"><a href="#inicio">Inicio</a><a href="#instalar">Instalar</a><a href="#proyectos">Proyectos</a><a href="#taller">Taller 3D</a><a href="#componentes">La placa</a></nav></header>
+<main>
+<section id="v-inicio">
+<div class="hero w"><div class="g"><div><h1>Tu kit ESP32-S3</h1><p>Un ordenador del tamaño de una tarjeta, con pantalla táctil, WiFi, micrófono y altavoz. Aquí tienes todo para programarlo, desde cero hasta tu propio compañero con IA.</p><div class="row"><a class="b p" href="#instalar">Empezar a instalar</a><a class="b" href="#proyectos">Ver los proyectos</a></div></div>
+<div class="dev" id="dev"><div class="gl"></div><i></i><i></i><i></i><i></i><b></b><canvas id="heroc" width="640" height="480" role="img" aria-label="La mascota de escritorio, que te sigue con la mirada"></canvas></div></div></div>
+<div class="w sec"><h2>Por dónde ir</h2><div class="ruta"><a href="#instalar"><h3>Prepara tu ordenador</h3><p>Siete pasos, cerca de tres cuartos de hora. Se hace una vez.</p></a><a href="#proyectos"><h3>Haz proyectos</h3><p>Trece, de 40 minutos a varias semanas, con el código completo.</p></a><a href="#taller"><h3>Pide piezas en 3D</h3><p>Elige la carcasa, el color y mándame el pedido.</p></a><a href="#componentes"><h3>Conoce la placa</h3><p>Toca cada pieza para ver qué es y qué puedes enchufar.</p></a></div>
+<p id="resumen" class="mut"></p></div>
+</section>
+
+<section id="v-instalar" hidden>
+<div class="top w sec"><h1>Prepara tu ordenador</h1><p>Elige tu sistema. Marca cada paso al terminarlo: se queda guardado en este navegador.</p><div class="os" id="os" role="group" aria-label="Sistema operativo"><button data-os="win">Windows</button><button data-os="mac">Mac</button><button data-os="lin">Linux</button></div><div class="bar"><i id="barra"></i></div><p id="barrat" class="mut"></p></div>
+<div class="w sec"><ol class="st" id="pasos"></ol></div>
+<div class="w sec faq"><h2>Si algo falla</h2><div id="faq"></div></div>
+</section>
+
+<section id="v-proyectos" hidden>
+<div class="top w sec"><h1>Trece proyectos</h1><p>Van de más fácil a más difícil y cada uno usa lo aprendido en el anterior. Lo que ves en las pantallas es lo que dibuja el código de cada proyecto.</p></div>
+<div class="w sec"><div class="gr" id="lista"></div></div>
+</section>
+
+<section id="v-proyecto" hidden>
+<div id="pd"></div>
+</section>
+
+<section id="v-taller" hidden>
+<div class="top w sec"><h1>Taller 3D</h1><p>Elige una pieza, gírala con el dedo y mándame el pedido: te la imprimo yo. Si tienes impresora, descarga el STL.</p></div>
+<div class="w sec"><div class="tl"><div><div class="ch" id="pz" role="group" aria-label="Pieza"></div><div class="vis" id="vis"><canvas id="c3" role="img" aria-label="Vista 3D de la pieza elegida"></canvas><p id="c3t">Arrastra para girar</p></div>
+<div class="row"><button class="b" id="conplaca" aria-pressed="true">Ocultar la placa</button><span id="stl" class="row"></span></div><p id="dlm" class="mut" role="status"></p></div>
+<div><h2 id="pzt"></h2><p id="pzd"></p><dl id="pzf"></dl><h3>Color</h3><div class="sw" id="col" role="group" aria-label="Color"></div><p id="colt" class="mut"></p></div></div></div>
+<div class="top w sec"><h2>Haz tu pedido</h2><p>Se abre un correo ya escrito. Solo tienes que pulsar enviar.</p><div class="tl"><form class="ped" id="ped"><label for="f-nom">Tu nombre</label><input id="f-nom" maxlength="60" autocomplete="name"><label for="f-pro">Para el proyecto</label><select id="f-pro"></select><label for="f-can">Cantidad</label><input id="f-can" type="number" min="1" max="5" value="1"><label for="f-not">Algo más que deba saber</label><textarea id="f-not" rows="4" maxlength="600" placeholder="Un nombre grabado, un cambio de medida, un enlace a otro modelo…"></textarea></form>
+<div><div class="mail"><div><span class="mut">Para:</span> <span id="m-para"></span></div><div><span class="mut">Asunto:</span> <b id="m-as"></b></div><pre id="m-cu"></pre></div><div class="row"><a class="b p" id="m-gm" target="_blank" rel="noopener">Abrir en Gmail</a><a class="b" id="m-ml">Otra app de correo</a><button class="b" id="m-cp">Copiar</button></div><p id="m-st" role="status" class="mut"></p></div></div></div>
+<div class="w sec"><h2>Antes de imprimir</h2><p>Las piezas están hechas con las medidas del plano oficial y comprobadas por ordenador contra un modelo de la placa, pero todavía no se han impreso. Imprime primero una y pruébala antes de sacar el resto.</p><p>PLA vale para todas; usa PETG si va a estar al sol. Capa de 0,2 mm, 3 paredes y relleno del 15 %. Los tornillos hacen su propia rosca en el plástico: apriétalos suave.</p></div>
+</section>
+
+<section id="v-componentes" hidden>
+<div class="top w sec"><h1>La placa, pieza a pieza</h1><p>Esta es la parte de atrás. Toca cualquier componente.</p></div>
+<div class="w sec"><div class="hg"><div class="pl"><svg id="board" viewBox="-1.5 -1 89 52" aria-label="Parte trasera de la placa"></svg></div><div id="hwd" aria-live="polite"></div></div><div class="ch" id="hwl"></div></div>
+<div class="top w sec"><h2>Lo que hay en la caja</h2><div class="caja"><div><h3>Placa con pantalla</h3><p>Freenove FNK0104B: 2,8", táctil, 86 × 50 mm.</p></div><div><h3>Altavoz</h3><p>Se enchufa en SPEAKER. No toques el cono del centro.</p></div><div><h3>Cable USB-C</h3><p>De datos, no solo de carga. Guárdalo para programar.</p></div><div><h3>Cable de 4 hilos</h3><p>De conector pequeño a pines sueltos, para sensores.</p></div><div><h3>Cable de 2 hilos</h3><p>Adaptador para la batería, que se compra aparte.</p></div></div></div>
+<div class="w sec"><h2>Qué puedes conectarle</h2><p>Todo a 3,3 V salvo que se indique, y siempre con el USB desenchufado mientras tocas cables.</p><table class="stack"><thead><tr><th>Añadido</th><th>Para qué</th><th>Dónde</th><th>Ten en cuenta</th><th>¿Va bien?</th></tr></thead><tbody id="addt"></tbody></table></div>
+</section>
+</main>
+<footer class="w"><p>Medidas, pines y librerías: documentación de <a href="https://github.com/Freenove/Freenove_ESP32_S3_Display">Freenove</a>. Datos del tiempo: <a href="https://open-meteo.com/">Open-Meteo</a>.</p></footer>
+<script src="contenido.js"></script><script src="codigo.js"></script><script src="pantallas.js"></script><script src="lab.js"></script><script src="fotos.js"></script><script src="app.js"></script>
+</body></html>
